@@ -51,7 +51,7 @@ test('login testcase',async({page})=>
    });
 
 
-   test.only("Child Window Handling Test case",async({browser})=>{
+   test("Child Window Handling Test case",async({browser})=>{
 
    //browser, Page are fixtures, new context is to open new browser window, new page is to open new tab in that window
    const context = await browser.newContext();
@@ -74,10 +74,12 @@ test('login testcase',async({page})=>
 
      const arr= Text.split("@");
      const idvalue=arr[1].split(" ")[0];
-     console.log(idvalue);
+     //console.log(idvalue);
      await username.fill(idvalue);
      console.log(await username.inputValue());
      await page.pause();
+
+
 
    });
 

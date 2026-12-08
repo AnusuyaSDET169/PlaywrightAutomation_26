@@ -14,11 +14,12 @@ import { defineConfig, devices } from '@playwright/test';
  */
 export default defineConfig({
   testDir: './tests',
-  timeout: 8* 1000,
+  timeout: 9* 1000,
   expect: {
     timeout: 3000,
   },
   use: {
+
     browserName: 'chromium',
     headless: false,
   },
