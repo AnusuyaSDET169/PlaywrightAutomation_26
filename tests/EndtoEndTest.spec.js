@@ -83,7 +83,6 @@ const constants = require('node:constants');
              for(let i=0;i<counts;i++)
             { 
                const rowid=await tablerows.nth(i).locator("th").textContent();
-                            console.log(rowid);
                if(OrderId.includes(rowid))
                {
                   await tablerows.nth(i).locator("button:has-text('View')").click();
