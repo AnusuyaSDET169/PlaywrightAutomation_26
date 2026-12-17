@@ -1,12 +1,6 @@
 const { test,expect } = require('@playwright/test');
 const constants = require('node:constants');
-const {LoginPage}=require('../pageObjects/LoginPage');
-const {ProductPage}=require('../pageObjects/ProductPage');
-const {GocartPage}=require('../pageObjects/GocartPage');
-const {paymentPage}=require('../pageObjects/paymentPage');
-const {orderPage}=require('../pageObjects/orderPage');
-const {orderHistory}=require('../pageObjects/orderHistory');
-
+const {POManager}=require('../pageObjects/POManager');
 
     test('OnlineShoppingwithValidLogin',async({page})=>
    {
@@ -16,7 +10,9 @@ const {orderHistory}=require('../pageObjects/orderHistory');
        const productName="ZARA COAT 3";
        const expectedprodName=page.locator("h3:has-text('ZARA COAT 3')");
 
-       const loginPage=new LoginPage(page);
+       const pomanager=new POManager(page);
+
+       const loginPage=pomanager.getLoginPage();
        await loginPage.goto();
        await loginPage.pageloading();
        await loginPage.validlogin(username,password);       
@@ -26,14 +22,14 @@ const {orderHistory}=require('../pageObjects/orderHistory');
       //selct required product in list-ProductsPage
       await page.pause();
 
-      const productPage=new ProductPage(page);
+      const productPage=pomanager.getProductPage();
        await productPage.dashboardpageloading();
        await productPage.selectProduct(productName);
        await productPage.clickcart();
     
      //Chekc your selected product in View Cart and Assert  
       //await page.pause();
-       const gocartPage=new GocartPage(page);
+       const gocartPage=pomanager.getGocartPage();
        await expect(expectedprodName).toBeVisible(); 
        await gocartPage.viewcart();
        await gocartPage.clickcheckout();
@@ -50,7 +46,7 @@ const {orderHistory}=require('../pageObjects/orderHistory');
       //expect(AppliedCoupon).toBeTruthy();
       
       //payment page
-      const payerinfoPage=new paymentPage(page);
+      const payerinfoPage=pomanager.getpaymentPage();
       await expect(payerinfoPage.payername).toHaveText(username);
       await payerinfoPage.enterpayerDetails();
       await payerinfoPage.clickPlaceOrder();
@@ -58,13 +54,13 @@ const {orderHistory}=require('../pageObjects/orderHistory');
       await page.pause();
           
       //Order Placed page with Order ID
-       const ordersPage=new orderPage(page); 
+       const ordersPage=pomanager.getorderPage();
        await ordersPage.verifyOrderDetails();
        await expect(await ordersPage.thanksOrderTag.textContent()).toContain(" Thankyou for the order. ");
        const OrderId=await ordersPage.getOrderedId();
           
       //orders history Tab and look for order id and view the product details
-      const ordersHistory=new orderHistory(page);
+      const ordersHistory=pomanager.getorderHistory();
       await ordersHistory.ordersloadState();
       await ordersHistory.ViewOrdersHistory(OrderId);
       const OrderedId=await ordersHistory.OId.textContent();
