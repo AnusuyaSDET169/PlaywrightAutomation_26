@@ -22,6 +22,9 @@ export default defineConfig({
 
     browserName: 'chromium',
     headless: false,
+    trace: 'on-first-retry',
+    screenshot: 'on'
+
   },
   reporter: 'html',
 });

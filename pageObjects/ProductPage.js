@@ -24,13 +24,17 @@ class ProductPage{
       }
     }
       
-    async dashboardpageloading()
-{    
-       await this.page.waitForLoadState('networkidle');
-       const producttitles=await this.productText.allTextContents();
-       console.log(producttitles);
-
+async dashboardpageloading() {
+    // Wait until product cards are visible
+    await this.productlist.first().waitFor({
+        state: 'visible',
+        timeout: 30000
+    });
+    // Get all product names
+    const producttitles = await this.productText.allTextContents();
+    console.log("Available Products:", producttitles);
 }
+
     async clickcart()
     {
       await this.cartButton.click();   

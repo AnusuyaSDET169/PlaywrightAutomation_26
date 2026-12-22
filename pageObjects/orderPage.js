@@ -9,7 +9,10 @@ class orderPage{
     }
 async verifyOrderDetails()
 {
-          await this.thanksOrderTag.waitFor();
+    await this.thanksOrderTag.waitFor({
+        state: 'visible',
+        timeout: 30000
+    });
           console.log(await this.thanksOrderTag.textContent());
           
 }

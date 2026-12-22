@@ -31,7 +31,10 @@ class orderHistory
 
   async ordersloadState()
   {
-    await this.page.waitForLoadState('networkidle');
+    await this.orderslist.first().waitFor({
+        state: 'visible',
+        timeout: 30000
+    });
   }
 
 
