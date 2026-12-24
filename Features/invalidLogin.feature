@@ -1,8 +1,7 @@
-#  Feature: OnlineShopping
+ Feature: OnlineShopping
+ @InvalidLogin
+  Scenario:Online shopping scenario
 
-#   Scenario:Online shopping scenario
+    Given Login to Shopping site with "yara@gmail.com" and "love123"
+    Then Verify the message displayed 
 
-#  #Invalid Login
-#     Given Login to Shopping site with "username" and "password"
-#     When Select the required product "ZARA COAT 3"
-#     Then Verify if selected product   

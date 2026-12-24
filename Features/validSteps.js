@@ -64,3 +64,9 @@ Then('Validate OrderPlaced with id', async function () {
     await expect(OrderId.includes(OrderedId)).toBeTruthy();
  
 });
+
+Then('Verify the message displayed', async function () {
+  const incorrectloginmessage=await this.loginPage.verifyinvalidmessage();
+  await expect(incorrectloginmessage.trim()).toContain('Incorrect email or password');
+
+});

@@ -22,6 +22,13 @@ class LoginPage {
                 await this.page.waitForLoadState('networkidle');
         }
 
-
+        async verifyinvalidmessage()
+        {
+        const invalidmessage=await this.page.locator("#toast-container");
+        await invalidmessage.waitFor({state:'visible',timeout:2000});
+        const message=await this.page.locator("#toast-container").textContent();
+        console.log(message);
+        return message;
+        }
 }
 module.exports = { LoginPage };

@@ -23,7 +23,8 @@ export default defineConfig({
     browserName: 'chromium',
     headless: false,
     trace: 'on-first-retry',
-    screenshot: 'on'
+    screenshot: 'only-on-failure',
+    video:'retain-on-failure'
 
   },
   reporter: 'html',
